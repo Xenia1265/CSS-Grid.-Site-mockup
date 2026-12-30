@@ -1,4 +1,4 @@
-@import url(`https://fonts.googleapis.com/css2?family=PT+Sans&family=Open+Sans&display=swap`);
+@import url("https://fonts.googleapis.com/css2?family=PT+Sans&family=Open+Sans&display=swap");
 :root {
     background-color: dimgrey;
 }
@@ -63,7 +63,7 @@ nav ul li a {
 }
 .wrapper>header>div:first-child {
     font-size: 3em;
-    padding: 20px;
+    padding: 0px 20px 20px;
     color: red;
 }
 .wrapper>header>div:last-child {
@@ -83,23 +83,27 @@ nav ul li a {
 .wrapper>article {
     padding: 10px;
     background-color: #ccc;
-    font-size: 1.2em;
+    font-size: 1.2rem;
 }
-.wrapper>article img {
+.wrapper>article img#square {
     float: right;
     border: 5px solid white;
     margin: 5px;
 }
-.wrapper>article img::after {
-    content: "";
-    display: table;
-    clear: both;
+.images>img {
+    margin: 15px;
+    transition-duration: 0.3s;
+}
+.images>img:hover {
+    box-shadow: 0px 0px 1px 5px white;
+    scale: 1.05;
 }
 .wrapper>aside {
     background-color: #000;
     color: white;
 }
 .wrapper>aside>div {
+    text-align: justify;
     margin: 10px 1rem;
     border-bottom: 2px solid red;
     padding: 5px 3px;
@@ -132,9 +136,32 @@ nav ul li a {
         grid-template-columns: 3fr 1fr;
     }
 }
-@media only screen and (max-width: 700px) {
+@media only screen and (max-width: 640px) {
     img {
-        width: 100vw;
+        width: 100%;
         height: auto;
+    }
+    .wrapper>article img {
+        float: none;
+        display: block;
+        border: 0px;
+        margin: 15px 0px;
+    }
+    .wrapper>article img:hover {
+        box-shadow: none;
+        scale: none;
+    }
+}
+@media only screen and (max-width: 600px) {
+    .wrapper {
+        grid-template-rows: repeat(4,auto);
+        grid-template-columns: 1fr;
+    }
+    .wrapper>article, .wrapper>aside {
+        font-size: 1rem;
+        grid-column: 1;
+    }
+    .wrapper>footer {
+        grid-template-columns: 1fr;
     }
 }
