@@ -4,6 +4,7 @@
 }
 body {
     font-family: "PT Sans", sans-serif;
+    text-align: justify;
 }
 *{
     box-sizing: border-box;
@@ -103,7 +104,6 @@ nav ul li a {
     color: white;
 }
 .wrapper>aside>div {
-    text-align: justify;
     margin: 10px 1rem;
     border-bottom: 2px solid red;
     padding: 5px 3px;
